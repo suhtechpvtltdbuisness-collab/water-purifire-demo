@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+  body { @apply m-0 bg-surface font-sans text-ink antialiased; letter-spacing: -.015em; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button, a { touch-action: manipulation; }
+  :focus-visible { @apply outline outline-2 outline-offset-4 outline-teal; }
+}
+@layer components {
+  .page-wrap { @apply mx-auto w-[calc(100%-32px)] max-w-[1320px] sm:w-[calc(100%-44px)] lg:w-[calc(100%-64px)] xl:w-[calc(100%-96px)]; }
+  .brand { @apply flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[22px] font-extrabold tracking-[-1.25px] lg:text-[27px]; }
+  .logo-drop { @apply relative grid h-[33px] w-[29px] place-items-center lg:h-[39px] lg:w-[35px]; background:linear-gradient(145deg,#8fe1ed,#0088a3 70%); border-radius:65% 48% 57% 48%;transform:rotate(38deg);box-shadow:inset -3px -3px 4px #05617777,0 4px 12px #007e9f2a; }
+  .logo-drop span { width:13px;height:17px;border:2px solid white;border-radius:60% 45% 56% 50%;transform:rotate(-12deg); }
+  .navlink { @apply relative whitespace-nowrap transition-colors hover:text-teal; }
+  .navlink::after { content:"";@apply absolute -bottom-2 left-0 h-0.5 w-full origin-center scale-x-0 rounded bg-teal transition-transform; }
+  .navlink:hover::after { @apply scale-x-100; }
+  .btn { @apply inline-flex min-h-[46px] items-center justify-center rounded-lg border px-4 py-3 text-center text-sm font-bold transition sm:min-h-[50px] sm:px-5 sm:text-[15px] disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply border-[#0c7188] text-white hover:-translate-y-0.5; background:linear-gradient(135deg,#008ba3,#006b82);box-shadow:0 5px 16px #007e9e16; }
+  .btn-primary:hover { background:#005c74;box-shadow:0 9px 27px #04778e24; }
+  .btn-outline { @apply border-[#bacdd5] bg-transparent text-[#15445a] hover:border-[#83b9c8] hover:bg-[#e9f4f6]; }
+  .btn-hero { @apply border-transparent text-[#07354b] hover:-translate-y-0.5; background:linear-gradient(135deg,#e8fbff,#6ad7e8);box-shadow:0 9px 35px #3ed7fc24; }
+  .btn-hero:hover { background:#e7fbff; }
+  .btn-hero-outline { @apply border-[#a8d6e54d] bg-white/5 text-[#e6f3fa] hover:border-aqua hover:bg-white/10; }
+  .form-input { @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm font-normal text-ink shadow-sm placeholder:text-slate-400 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20; }
+  .form-input:focus-visible { outline:none; }
+  select.form-input { appearance:none;padding-right:2rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23375364' stroke-width='1.8' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center; }
+  .section-title { @apply text-[31px] font-bold leading-[1.08] tracking-[-.045em] text-ink sm:text-[40px] lg:text-[44px]; }
+  .qty-button { @apply grid h-8 w-8 place-items-center rounded-md border border-slate-300 text-lg font-bold text-ink hover:bg-slate-100 disabled:opacity-40; }
+}
+
+/* Custom depth lighting and perspective supplements the Tailwind layout utilities. */
+.hero { background:radial-gradient(ellipse at 78% 55%,#15465e 0%,#102e43 32%,#081a2b 68%); }
+.hero-kicker::before {content:"";height:2px;width:28px;background:#69d9e5;border-radius:2px;box-shadow:0 0 12px #80e7fa80}
+.hero-title span {color:#89e3f0;background:linear-gradient(95deg,#f6fcff,#a6e7ef 35%,#49c5dc);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-image { margin:0 -16px;perspective:950px; }
+.hero-art { background:url('/images/hero.webp') center center/cover no-repeat; transform:translate3d(var(--hero-x,0px),var(--hero-y,0px),0) scale(1.035);transition:transform .14s ease-out;will-change:transform; }
+.hero-image::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#081a2b,#081a2b15 16%,transparent 84%,#081a2b)}
+.benefit-icon {background:linear-gradient(145deg,#f3fbfd,#ddebf1);border:1px solid #e5f1f5;box-shadow:inset 1px 1px 2px #fff,0 4px 8px #1849580a}
+.product-card {transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));transition:box-shadow .2s,transform .17s ease-out;transform-style:preserve-3d}
+.product-card:hover {--lift:-5px;box-shadow:0 20px 42px #19384c1f;border-color:#bbd6df}
+.product-photo {background:linear-gradient(145deg,#edf1f5,#d5dce4);isolation:isolate}
+.product-img {filter:drop-shadow(0 10px 15px #091e3222);mix-blend-mode:multiply;transition:transform .25s ease-out;transform:translate3d(var(--img-x,0px),var(--img-y,0px),0) scale(1.02)}
+.product-card:hover .product-img {transform:translate3d(var(--img-x,0px),var(--img-y,0px),0) scale(1.06)}
+.bulk-banner {background:radial-gradient(ellipse at 85% 35%,#235c73,#102c43 58%,#081c2d);perspective:1100px}
+.bulk-banner::before {content:"";position:absolute;right:-125px;top:-190px;width:620px;height:620px;border-radius:50%;border:1px solid #91dce921;box-shadow:0 0 0 46px #62b7da08,0 0 0 90px #62b7da06;z-index:-1}
+.bulk-tile {background:linear-gradient(140deg,#ffffff17,#ffffff07);transition:transform .24s,background .24s}
+.bulk-tile:hover {transform:translateZ(12px);background:#ffffff14}
+@media(min-width:1024px) {
+  .hero-image {margin:0 -32px 0 0;align-self:stretch;}
+  .hero-art {background-position:center right;mask-image:linear-gradient(to right,transparent,#000 17%,#000);-webkit-mask-image:linear-gradient(to right,transparent,#000 17%,#000)}
+  .hero-image::after {background:linear-gradient(90deg,#081a2b,#081a2b60 9%,transparent 27%),linear-gradient(0deg,#081a2ba0,transparent 21%,transparent 87%,#081a2b40)}
+  .bulk-grid{transform:rotateY(-5deg) rotateX(3deg);transform-style:preserve-3d}
+}
+@media(min-width:1280px) { .hero-image {margin-right:-48px} }
+@media(min-width:1600px) { .hero-image {margin-right:0} }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .product-card,.product-img,.hero-art,.bulk-grid,.bulk-tile:hover{transform:none!important}
+}
